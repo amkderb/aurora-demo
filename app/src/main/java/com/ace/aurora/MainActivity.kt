@@ -47,6 +47,7 @@ fun AuroraApp() {
     val ctx = LocalContext.current
     var page by remember { mutableStateOf(0) }
     var sheet by remember { mutableStateOf(false) }
+    var detect by remember { mutableStateOf(false) }
     var blockAds by remember { mutableStateOf(true) }
 
     fun tip(msg: String) {
@@ -81,12 +82,15 @@ fun AuroraApp() {
             )
         }
 
-        AnimatedVisibility(visible = sheet, enter = fadeIn(tween(180)), exit = fadeOut(tween(160))) {
+        AnimatedVisibility(visible = sheet || detect, enter = fadeIn(tween(180)), exit = fadeOut(tween(160))) {
             Box(
                 Modifier.fillMaxSize().background(Color(0x99000000)).clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null
-                ) { sheet = false }
+                ) {
+                    sheet = false
+                    detect = false
+                }
             )
         }
 
@@ -102,10 +106,29 @@ fun AuroraApp() {
                     blockAds = !blockAds
                     tip(if (blockAds) "Block ads on" else "Block ads off")
                 },
+                onDetectVideos = {
+                    sheet = false
+                    detect = true
+                },
                 onClose = { sheet = false },
                 onItem = { name ->
                     sheet = false
                     tip(name + " · demo")
+                }
+            )
+        }
+
+        AnimatedVisibility(
+            visible = detect,
+            modifier = Modifier.align(Alignment.BottomCenter),
+            enter = slideInVertically(tween(260)) { it } + fadeIn(tween(160)),
+            exit = slideOutVertically(tween(220)) { it } + fadeOut(tween(140))
+        ) {
+            DetectSheet(
+                onClose = { detect = false },
+                onDownload = {
+                    detect = false
+                    tip("Sent to Sonar queue")
                 }
             )
         }
