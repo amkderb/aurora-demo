@@ -1,0 +1,127 @@
+package com.ace.aurora
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+@Composable
+fun MoreSheet(blockAds: Boolean, onToggleAds: () -> Unit, onClose: () -> Unit, onItem: (String) -> Unit) {
+    val shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+    Column(
+        Modifier.fillMaxWidth().clip(shape).background(Color(0xFF0C1420)).border(1.dp, A.Line, shape)
+            .verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 14.dp, vertical = 10.dp)
+    ) {
+        Box(Modifier.align(Alignment.CenterHorizontally).width(42.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFF2A3648)))
+        Spacer(Modifier.height(10.dp))
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text("More", color = A.Text, fontFamily = A.Serif, fontWeight = FontWeight.Black, fontSize = 26.sp)
+            Spacer(Modifier.weight(1f))
+            Box(
+                Modifier.size(34.dp).clip(CircleShape).background(A.Card).border(1.dp, A.Line, CircleShape).clickable { onClose() },
+                contentAlignment = Alignment.Center
+            ) {
+                Text("✕", color = A.Muted, fontSize = 15.sp)
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MoreTile("Incognito", Modifier.weight(1f)) { onItem("Incognito") } { IncognitoIcon(A.Text, Modifier.size(20.dp)) }
+            MoreTile("Downloads", Modifier.weight(1f)) { onItem("Downloads") } { DownloadIcon(A.Text, Modifier.size(20.dp)) }
+            MoreTile("Bookmarks", Modifier.weight(1f)) { onItem("Bookmarks") } { BookmarkIcon(A.Text, Modifier.size(20.dp)) }
+        }
+        Spacer(Modifier.height(8.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MoreTile("History", Modifier.weight(1f)) { onItem("History") } { HistoryIcon(A.Text, Modifier.size(20.dp)) }
+            MoreTile("Reader mode", Modifier.weight(1f)) { onItem("Reader mode") } { ReaderIcon(A.Text, Modifier.size(20.dp)) }
+            MoreTile("Save as PDF", Modifier.weight(1f)) { onItem("Save as PDF") } { PdfIcon(A.Text, Modifier.size(20.dp)) }
+        }
+        Spacer(Modifier.height(8.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MoreTile("Find in page", Modifier.weight(1f)) { onItem("Find in page") } { FindIcon(A.Text, Modifier.size(20.dp)) }
+            MoreTile("Desktop site", Modifier.weight(1f)) { onItem("Desktop site") } { DesktopIcon(A.Text, Modifier.size(20.dp)) }
+            MoreTile("Force dark", Modifier.weight(1f)) { onItem("Force dark") } { MoonIcon(A.Gold, A.Card, Modifier.size(20.dp)) }
+        }
+        Spacer(Modifier.height(8.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MoreTile("Screenshot", Modifier.weight(1f)) { onItem("Screenshot") } { ShotIcon(A.Text, Modifier.size(20.dp)) }
+            MoreTile("Share page", Modifier.weight(1f)) { onItem("Share page") } { ShareIcon(A.Text, Modifier.size(20.dp)) }
+            MoreTile("Ask Pally", Modifier.weight(1f), highlight = true) { onItem("Ask Pally") } { SparkIcon(A.EmeraldDeep, Modifier.size(20.dp)) }
+        }
+        Spacer(Modifier.height(10.dp))
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(A.Card).border(1.dp, A.Line, RoundedCornerShape(14.dp)).clickable { onToggleAds() }.padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            ShieldIcon(A.Emerald, Modifier.size(18.dp))
+            Spacer(Modifier.width(10.dp))
+            Text("Block ads", color = A.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.weight(1f))
+            Text(if (blockAds) "ON" else "OFF", color = if (blockAds) A.Emerald else A.Muted, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.width(10.dp))
+            Box(
+                Modifier.width(44.dp).height(24.dp).clip(RoundedCornerShape(12.dp)).background(if (blockAds) A.Emerald else Color(0xFF283446)),
+                contentAlignment = if (blockAds) Alignment.CenterEnd else Alignment.CenterStart
+            ) {
+                Box(Modifier.padding(horizontal = 3.dp).size(18.dp).clip(CircleShape).background(if (blockAds) A.EmeraldDeep else A.Muted))
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        FooterLine("Aurora 1.0 · demo · nothing leaves your phone")
+        Spacer(Modifier.height(8.dp))
+    }
+}
+
+@Composable
+fun MoreTile(label: String, modifier: Modifier = Modifier, highlight: Boolean = false, onClick: () -> Unit, icon: @Composable () -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
+    Column(
+        modifier.clip(shape)
+            .background(if (highlight) Color(0xFF0F3323) else A.Card)
+            .border(1.dp, if (highlight) A.Emerald else A.Line, shape)
+            .clickable { onClick() }
+            .padding(horizontal = 4.dp, vertical = 10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Box(
+            Modifier.size(34.dp).clip(CircleShape).background(if (highlight) A.Emerald else Color(0xFF182334)),
+            contentAlignment = Alignment.Center
+        ) {
+            icon()
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(
+            label,
+            color = if (highlight) A.Emerald else A.Text,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            lineHeight = 13.sp
+        )
+    }
+}
