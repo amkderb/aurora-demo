@@ -50,31 +50,31 @@ fun MoreSheet(blockAds: Boolean, onToggleAds: () -> Unit, onDetectVideos: () -> 
         }
         Spacer(Modifier.height(10.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MoreTile("Incognito", Modifier.weight(1f)) { onItem("Incognito") } { IncognitoIcon(A.Text, Modifier.size(20.dp)) }
-            MoreTile("Downloads", Modifier.weight(1f)) { onItem("Downloads") } { DownloadIcon(A.Text, Modifier.size(20.dp)) }
-            MoreTile("Bookmarks", Modifier.weight(1f)) { onItem("Bookmarks") } { BookmarkIcon(A.Text, Modifier.size(20.dp)) }
+            MoreTile("Incognito", Modifier.weight(1f), onClick = { onItem("Incognito") }) { IncognitoIcon(A.Text, Modifier.size(20.dp)) }
+            MoreTile("Downloads", Modifier.weight(1f), onClick = { onItem("Downloads") }) { DownloadIcon(A.Text, Modifier.size(20.dp)) }
+            MoreTile("Bookmarks", Modifier.weight(1f), onClick = { onItem("Bookmarks") }) { BookmarkIcon(A.Text, Modifier.size(20.dp)) }
         }
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MoreTile("History", Modifier.weight(1f)) { onItem("History") } { HistoryIcon(A.Text, Modifier.size(20.dp)) }
-            MoreTile("Reader mode", Modifier.weight(1f)) { onItem("Reader mode") } { ReaderIcon(A.Text, Modifier.size(20.dp)) }
-            MoreTile("Save as PDF", Modifier.weight(1f)) { onItem("Save as PDF") } { PdfIcon(A.Text, Modifier.size(20.dp)) }
+            MoreTile("History", Modifier.weight(1f), onClick = { onItem("History") }) { HistoryIcon(A.Text, Modifier.size(20.dp)) }
+            MoreTile("Reader mode", Modifier.weight(1f), onClick = { onItem("Reader mode") }) { ReaderIcon(A.Text, Modifier.size(20.dp)) }
+            MoreTile("Save as PDF", Modifier.weight(1f), onClick = { onItem("Save as PDF") }) { PdfIcon(A.Text, Modifier.size(20.dp)) }
         }
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MoreTile("Find in page", Modifier.weight(1f)) { onItem("Find in page") } { FindIcon(A.Text, Modifier.size(20.dp)) }
-            MoreTile("Desktop site", Modifier.weight(1f)) { onItem("Desktop site") } { DesktopIcon(A.Text, Modifier.size(20.dp)) }
-            MoreTile("Force dark", Modifier.weight(1f)) { onItem("Force dark") } { MoonIcon(A.Gold, A.Card, Modifier.size(20.dp)) }
+            MoreTile("Find in page", Modifier.weight(1f), onClick = { onItem("Find in page") }) { FindIcon(A.Text, Modifier.size(20.dp)) }
+            MoreTile("Desktop site", Modifier.weight(1f), onClick = { onItem("Desktop site") }) { DesktopIcon(A.Text, Modifier.size(20.dp)) }
+            MoreTile("Force dark", Modifier.weight(1f), onClick = { onItem("Force dark") }) { MoonIcon(A.Gold, A.Card, Modifier.size(20.dp)) }
         }
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MoreTile("Screenshot", Modifier.weight(1f)) { onItem("Screenshot") } { ShotIcon(A.Text, Modifier.size(20.dp)) }
-            MoreTile("Share page", Modifier.weight(1f)) { onItem("Share page") } { ShareIcon(A.Text, Modifier.size(20.dp)) }
-            MoreTile("Ask Pally", Modifier.weight(1f), highlight = true) { onItem("Ask Pally") } { SparkIcon(A.EmeraldDeep, Modifier.size(20.dp)) }
+            MoreTile("Screenshot", Modifier.weight(1f), onClick = { onItem("Screenshot") }) { ShotIcon(A.Text, Modifier.size(20.dp)) }
+            MoreTile("Share page", Modifier.weight(1f), onClick = { onItem("Share page") }) { ShareIcon(A.Text, Modifier.size(20.dp)) }
+            MoreTile("Ask Pally", Modifier.weight(1f), highlight = true, onClick = { onItem("Ask Pally") }) { SparkIcon(A.EmeraldDeep, Modifier.size(20.dp)) }
         }
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MoreTile("Detect videos", Modifier.weight(1f)) { onDetectVideos() } { DetectIcon(A.Gold, Modifier.size(20.dp)) }
+            MoreTile("Detect videos", Modifier.weight(1f), onClick = { onDetectVideos() }) { DetectIcon(A.Gold, Modifier.size(20.dp)) }
             Spacer(Modifier.weight(1f))
             Spacer(Modifier.weight(1f))
         }
