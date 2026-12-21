@@ -80,12 +80,12 @@ fun BottomNav(onBack: () -> Unit, onForward: () -> Unit, onHome: () -> Unit, onT
         Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp).clip(RoundedCornerShape(22.dp)).background(A.Card2).border(1.dp, A.Line, RoundedCornerShape(22.dp)).padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        NavBtn("Back", Modifier.weight(1f), onClick = onBack) { BackIcon(A.Muted, Modifier.size(21.dp)) i	
+        NavBtn("Back", Modifier.weight(1f), onClick = onBack) { BackIcon(A.Muted, Modifier.size(21.dp)) }
         NavBtn("Forward", Modifier.weight(1f), onClick = onForward) { ForwardIcon(A.Muted, Modifier.size(21.dp)) }
         NavBtn("Home", Modifier.weight(1f), onClick = onHome) { HomeIcon(A.Emerald, Modifier.size(21.dp)) }
-        NavBtn("Tabs", Modifier.weight(1f), badge = "7", onClick = onTabs) { TabsIcon(A.Text, Modifier.size(21.dp)) i
-        NavBtn("Downloads", Modifier.weight(1f), onClick = onDownloads) { DownloadIcon(A.Muted, Modifier.size(21.dp)) i
-        NavBtn("More", Modifier.weight(1f), onClick = onMore) { MoreIcon(A.Gold, Modifier.size(21.dp)) i
+        NavBtn("Tabs", Modifier.weight(1f), badge = "7", onClick = onTabs) { TabsIcon(A.Text, Modifier.size(21.dp)) }
+        NavBtn("Downloads", Modifier.weight(1f), onClick = onDownloads) { DownloadIcon(A.Muted, Modifier.size(21.dp)) }
+        NavBtn("More", Modifier.weight(1f), onClick = onMore) { MoreIcon(A.Gold, Modifier.size(21.dp)) }
     }
 }
 
