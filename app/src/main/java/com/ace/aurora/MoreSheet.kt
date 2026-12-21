@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun MoreSheet(blockAds: Boolean, onToggleAds: () -> Unit, onClose: () -> Unit, onItem: (String) -> Unit) {
+fun MoreSheet(blockAds: Boolean, onToggleAds: () -> Unit, onDetectVideos: () -> Unit, onClose: () -> Unit, onItem: (String) -> Unit) {
     val shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
     Column(
         Modifier.fillMaxWidth().clip(shape).background(Color(0xFF0C1420)).border(1.dp, A.Line, shape)
@@ -71,6 +71,12 @@ fun MoreSheet(blockAds: Boolean, onToggleAds: () -> Unit, onClose: () -> Unit, o
             MoreTile("Screenshot", Modifier.weight(1f)) { onItem("Screenshot") } { ShotIcon(A.Text, Modifier.size(20.dp)) }
             MoreTile("Share page", Modifier.weight(1f)) { onItem("Share page") } { ShareIcon(A.Text, Modifier.size(20.dp)) }
             MoreTile("Ask Pally", Modifier.weight(1f), highlight = true) { onItem("Ask Pally") } { SparkIcon(A.EmeraldDeep, Modifier.size(20.dp)) }
+        }
+        Spacer(Modifier.height(8.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MoreTile("Detect videos", Modifier.weight(1f)) { onDetectVideos() } { DetectIcon(A.Gold, Modifier.size(20.dp)) }
+            Spacer(Modifier.weight(1f))
+            Spacer(Modifier.weight(1f))
         }
         Spacer(Modifier.height(10.dp))
         Row(
