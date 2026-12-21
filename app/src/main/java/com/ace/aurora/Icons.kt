@@ -345,6 +345,22 @@ fun BookGlyph(color: Color, modifier: Modifier = Modifier) {
 }
 
 @Composable
+fun DetectIcon(color: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        drawCircle(color, w * 0.32f, Offset(w * 0.44f, h * 0.44f), style = Stroke(w * 0.09f))
+        drawLine(color, Offset(w * 0.68f, h * 0.68f), Offset(w * 0.88f, h * 0.88f), strokeWidth = w * 0.11f, cap = StrokeCap.Round)
+        val p = Path()
+        p.moveTo(w * 0.37f, h * 0.30f)
+        p.lineTo(w * 0.58f, h * 0.44f)
+        p.lineTo(w * 0.37f, h * 0.58f)
+        p.close()
+        drawPath(p, color)
+    }
+}
+
+@Composable
 fun CrescentGlyph(color: Color, modifier: Modifier = Modifier) {
     Canvas(modifier) {
         val w = size.width
